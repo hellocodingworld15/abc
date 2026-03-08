@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Women's Day Animation</title>
+    <style>
+        /* Fills the whole screen with pink */
+        body {
+            background-color: #ffb6c1; 
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
+
+        /* The Envelope */
+        #envelope {
+            font-size: 120px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.5s;
+            z-index: 10;
+        }
+
+        /* Container for the images */
+        #image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; 
+            z-index: 5;
+        }
+
+        /* Styling for the offset, tilted images */
+        .square-img {
+            position: absolute;
+            width: 280px; 
+            height: 280px;
+            max-width: 65vw; 
+            max-height: 65vw;
+            object-fit: cover; 
+            border: 8px solid #fff; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: focusFadeInOut 3.5s ease-in-out forwards;
+        }
+
+        /* Animation handles the fade, scale, and keeps the custom tilt */
+        @keyframes focusFadeInOut {
+            0% { opacity: 0; transform: scale(0.9) rotate(var(--rotation)); }
+            15% { opacity: 1; transform: scale(1) rotate(var(--rotation)); }
+            85% { opacity: 1; transform: scale(1.05) rotate(var(--rotation)); } 
+            100% { opacity: 0; transform: scale(1.1) rotate(var(--rotation)); }
+        }
+
+        /* The Final Paper Message */
+        #paper-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            background-color: #fff9c4; 
+            width: 85%;
+            max-width: 350px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 20;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+            transition: all 1s ease-in-out;
+            color: #ad1457;
+            border-left: 6px solid #d81b60;
+            display: none; 
+            box-sizing: border-box;
+        }
+
+        .show-message {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translate(-50%, -50%) scale(1) rotate(-2deg) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope">💌</div>
+    <div id="image-container"></div>
+
+    <div id="paper-message">
+        <h2>Happy Women's Day Alisa! 🌸</h2>
+        <p>Hope that you enjoy every moment of your life!</p>
+        <p><i>Keep slayin' like a Hashira and hunting your dreams!</i></p>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const imageContainer = document.getElementById('image-container');
+        const paperMessage = document.getElementById('paper-message');
+
+        // PUT YOUR IMAGE FILE NAMES HERE
+        const imageUrls = [
+            'tiger.jpg', // Replace with your cat photo
+            'zenitsu.jpg', // Replace with your Women's Day/confetti photo
+            'jojo.jpg', // Replace with your Demon Slayer photo
+            'pancake.jpg'  // Replace with your Hunter x Hunter photo
+        ];
+
+        envelope.addEventListener('click', () => {
+            envelope.style.opacity = '0';
+            
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                startImageSequence();
+            }, 500);
+        });
+
+        function startImageSequence() {
+            let currentIndex = 0;
+            
+            showSingleImage(currentIndex);
+            currentIndex++;
+
+            const sequenceInterval = setInterval(() => {
+                if (currentIndex < imageUrls.length) {
+                    showSingleImage(currentIndex);
+                    
+                    if (currentIndex === imageUrls.length - 1) {
+                        clearInterval(sequenceInterval);
+                        
+                        setTimeout(() => {
+                            paperMessage.style.display = 'block';
+                            setTimeout(() => {
+                                paperMessage.classList.add('show-message');
+                            }, 50);
+                        }, 2800); 
+                    }
+                    
+                    currentIndex++;
+                }
+            }, 3000); 
+        }
+
+        function showSingleImage(index) {
+            const img = document.createElement('img');
+            img.src = imageUrls[index]; 
+            img.classList.add('square-img');
+            
+            const randomRotation = (Math.random() * 30) - 15;
+            img.style.setProperty('--rotation', randomRotation + 'deg');
+
+            const leftPos = Math.random() * 25 + 5; 
+            const topPos = Math.random() * 40 + 10; 
+            
+            img.style.left = leftPos + 'vw';
+            img.style.top = topPos + 'vh';
+
+            imageContainer.appendChild(img);
+
+            setTimeout(() => {
+                img.remove();
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
